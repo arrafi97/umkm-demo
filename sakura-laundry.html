@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakura Laundry — Laundry Kiloan &amp; Satuan, Antar-Jemput</title>
+<meta name="description" content="Cucian bersih, wangi, dan rapi. Kiloan atau satuan, dengan layanan antar-jemput — jadwalkan jemput lewat WhatsApp.">
+<style>:root{--bg:#f3f7fb;--ink:#17283a;--muted:#5d7085;--accent:#d9467a;--card:#fff;--line:#dbe5ef;--hero:linear-gradient(135deg,#1e5aa8,#4d8fd6 55%,#f08bb0)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}
+header{background:var(--hero);color:#fff;padding:44px 20px 36px;text-align:center;position:relative;overflow:hidden}
+header .logo{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.5)}
+header h1{font-size:1.85rem;line-height:1.2;letter-spacing:.3px}
+header .tag{opacity:.95;margin-top:8px;font-size:1.02rem}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:999px;font-size:1rem;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.btn.alt{background:#fff;color:var(--accent)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;font-size:.86rem}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+section{margin-top:34px}
+h2{font-size:1.35rem;color:var(--accent);margin-bottom:4px}
+.sub{color:var(--muted);font-size:.93rem;margin-bottom:14px}
+.note{background:#fff8e1;border:1px dashed #e0a000;color:#6b5200;border-radius:10px;padding:9px 12px;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card .ic{color:var(--accent)}
+.card b{font-size:1.02rem}
+.card span{color:var(--muted);font-size:.9rem}
+.price{font-weight:800;color:var(--accent);font-size:1.08rem;margin-top:auto}
+.price small{font-weight:500;color:var(--muted);font-size:.75rem;margin-left:4px}
+.card a.order{align-self:flex-start;margin-top:6px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;padding:7px 14px;border-radius:999px}
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.info .row{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.info .row .ic{color:var(--accent);flex:none;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:6px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600}
+.float{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none}
+.float svg{width:28px;height:28px}
+footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 16px 80px}
+footer .demo{display:inline-block;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+</style></head>
+<body>
+<header>
+ <div class="logo"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.4 1.3l1.5 3a1 1 0 0 0 1.2.5L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.1.4a1 1 0 0 0 1.2-.5l1.5-3a1 1 0 0 0-.4-1.3z"/></svg></div>
+ <h1>Sakura Laundry</h1>
+ <p class="tag">Cucian bersih, wangi, dan rapi. Kiloan atau satuan, dengan layanan antar-jemput — jadwalkan jemput lewat WhatsApp.</p>
+ <div class="cta"><a class="btn" href="https://wa.me/6285717613457?text=Halo%20Sakura%20Laundry%2C%20saya%20mau%20jadwalkan%20jemput%20cucian.%20Nama%3A%20...%20Alamat%3A%20...%20Jam%20jemput%3A%20..."><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg> Jadwalkan Jemput via WA</a></div>
+ <div class="chips"><span class="chip">Kiloan &amp; satuan</span><span class="chip">Antar-jemput</span><span class="chip">Order via WA</span></div>
+</header>
+<div class="wrap">
+ <section>
+  <h2>Daftar Harga</h2>
+  <p class="sub">Pilih layanan, lalu tekan tombol untuk pesan atau jadwalkan jemput.</p>
+  <div class="note">Harga di bawah adalah <b>harga contoh</b> — nanti diganti sesuai daftar harga Anda.</div>
+  <div class="grid"><div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.4 1.3l1.5 3a1 1 0 0 0 1.2.5L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.1.4a1 1 0 0 0 1.2-.5l1.5-3a1 1 0 0 0-.4-1.3z"/></svg></div><b>Cuci Kering Lipat</b><span>Per kg, selesai 2–3 hari</span><div class="price">Rp6.000/kg<small>harga contoh</small></div><a class="order" href="https://wa.me/6285717613457?text=Halo%20Sakura%20Laundry%2C%20saya%20mau%20pesan%20Cuci%20Kering%20Lipat.%20Nama%3A%20...%20Alamat%3A%20...">Pesan</a></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.4 1.3l1.5 3a1 1 0 0 0 1.2.5L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.1.4a1 1 0 0 0 1.2-.5l1.5-3a1 1 0 0 0-.4-1.3z"/></svg></div><b>Cuci Setrika</b><span>Per kg, selesai 2–3 hari</span><div class="price">Rp8.000/kg<small>harga contoh</small></div><a class="order" href="https://wa.me/6285717613457?text=Halo%20Sakura%20Laundry%2C%20saya%20mau%20pesan%20Cuci%20Setrika.%20Nama%3A%20...%20Alamat%3A%20...">Pesan</a></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Kilat 1 Hari</b><span>Cuci setrika selesai hari berikutnya</span><div class="price">Rp12.000/kg<small>harga contoh</small></div><a class="order" href="https://wa.me/6285717613457?text=Halo%20Sakura%20Laundry%2C%20saya%20mau%20pesan%20Kilat%201%20Hari.%20Nama%3A%20...%20Alamat%3A%20...">Pesan</a></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.4 1.3l1.5 3a1 1 0 0 0 1.2.5L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.1.4a1 1 0 0 0 1.2-.5l1.5-3a1 1 0 0 0-.4-1.3z"/></svg></div><b>Bed Cover / Selimut</b><span>Per potong</span><div class="price">Rp25.000<small>harga contoh</small></div><a class="order" href="https://wa.me/6285717613457?text=Halo%20Sakura%20Laundry%2C%20saya%20mau%20pesan%20Bed%20Cover%20/%20Selimut.%20Nama%3A%20...%20Alamat%3A%20...">Pesan</a></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.4 1.3l1.5 3a1 1 0 0 0 1.2.5L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.1.4a1 1 0 0 0 1.2-.5l1.5-3a1 1 0 0 0-.4-1.3z"/></svg></div><b>Jas / Kebaya</b><span>Per potong, satuan</span><div class="price">Rp20.000<small>harga contoh</small></div><a class="order" href="https://wa.me/6285717613457?text=Halo%20Sakura%20Laundry%2C%20saya%20mau%20pesan%20Jas%20/%20Kebaya.%20Nama%3A%20...%20Alamat%3A%20...">Pesan</a></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></div><b>Sepatu</b><span>Cuci sepatu per pasang</span><div class="price">Rp30.000<small>harga contoh</small></div><a class="order" href="https://wa.me/6285717613457?text=Halo%20Sakura%20Laundry%2C%20saya%20mau%20pesan%20Sepatu.%20Nama%3A%20...%20Alamat%3A%20...">Pesan</a></div></div>
+ </section>
+ <section><h2>Layanan Antar-Jemput</h2><p class="sub">Cucian dijemput dan diantar kembali ke rumah Anda.</p>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M1 4h13v11H1zM14 8h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><b>Antar-jemput cucian</b><span>Tulis di sini area yang dilayani, minimal berat, dan biayanya (jika ada).</span></div></section>
+ <section>
+  <h2>Cara Order</h2>
+  <p class="sub">Gampang, semua lewat WhatsApp.</p>
+  <div class="steps"><div class="step">Tekan &quot;Jadwalkan Jemput&quot; dan kirim nama, alamat, serta jam jemput.</div><div class="step">Kurir kami menjemput dan menimbang cucian Anda.</div><div class="step">Cucian bersih, wangi, dan rapi diantar kembali ke rumah Anda.</div></div>
+ </section>
+ <section>
+  <h2>Lokasi &amp; Jam Buka</h2>
+  <div class="info">
+   <div class="row"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div>Jl. Radar Auri No.63a, RT.03/RW.10, Cisalak Pasar, Cimanggis, Depok<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Sakura%20Laundry%20Jl.%20Radar%20Auri%20No.63a%20Cisalak%20Pasar%20Cimanggis%20Depok" style="color:var(--accent);font-weight:700">Buka di Google Maps →</a></div></div>
+   <table><tr><td>Senin</td><td>08.00 – 20.00</td></tr><tr><td>Selasa – Minggu</td><td>(isi jam buka)</td></tr></table>
+   
+  </div>
+ </section>
+ <section style="text-align:center">
+  <a class="btn" href="https://wa.me/6285717613457?text=Halo%20Sakura%20Laundry%2C%20saya%20mau%20jadwalkan%20jemput%20cucian.%20Nama%3A%20...%20Alamat%3A%20...%20Jam%20jemput%3A%20..."><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg> Jadwalkan Jemput via WA</a>
+ </section>
+</div>
+<a class="float" href="https://wa.me/6285717613457?text=Halo%20Sakura%20Laundry%2C%20saya%20mau%20jadwalkan%20jemput%20cucian.%20Nama%3A%20...%20Alamat%3A%20...%20Jam%20jemput%3A%20..." aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<footer>&copy; 2026 Sakura Laundry<br><span class="demo">Demo website oleh Ratu Kanaya</span></footer>
+</body></html>
