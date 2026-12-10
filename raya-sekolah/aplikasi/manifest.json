@@ -1,0 +1,14 @@
+{
+  "name": "Raya Sekolah (Demo)",
+  "short_name": "Raya Sekolah",
+  "description": "Demo aplikasi administrasi sekolah — data contoh.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf5",
+  "theme_color": "#7a1f2b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

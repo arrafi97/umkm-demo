@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MI Contoh Harapan Bangsa — Contoh Template Website Sekolah (Raya Group)</title>
+<meta name="description" content="Contoh template website profil sekolah buatan Raya Group. Sekolah dan seluruh isinya fiktif.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a1f2b'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='24' font-weight='700' fill='%23f4c95d' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
+<script>
+/* =========================================================
+   KONFIGURASI SEKOLAH — ubah di sini saja untuk re-skin.
+   Semua teks bertanda data-cfg="..." di halaman ikut berubah.
+   ========================================================= */
+var CONFIG = {
+  namaSekolah: "MI Contoh Harapan Bangsa",      // nama lengkap
+  namaPendek: "MI Harapan Bangsa",              // untuk menu & footer
+  logoTeks: "HB",                               // 1–3 huruf di logo
+  jenjang: "Madrasah Ibtidaiyah (setara SD)",
+  tagline: "Belajar dengan gembira, tumbuh berakhlak mulia.",
+  kota: "Jawa Barat",                               // placeholder
+  tahunBerdiri: "2009",
+  akreditasi: "A (contoh)",
+  warnaUtama: "#7a1f2b",                        // warna utama
+  warnaUtamaGelap: "#5c1620",
+  warnaAksen: "#f4c95d",                        // warna aksen
+  warnaLatar: "#fffaf5",
+  kepalaSekolah: "[Nama Kepala Sekolah]",
+  linkLogin: "aplikasi/index.html",          // tombol "Login Raya Sekolah"
+  linkWA: "#kontak",                  // misal https://wa.me/62xxxxxxxxxx
+  alamat: "[Alamat lengkap sekolah]",
+  email: "[email sekolah]",
+  telepon: "[telepon sekolah]",
+  linkPeta: "#kontak"
+};
+</script>
+<style>
+:root{--u:#7a1f2b;--ug:#5c1620;--a:#f4c95d;--latar:#fffaf5;--teks:#1f1b1c;--abu:#5e5759;--garis:#eadfd6;--kartu:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--teks);background:var(--latar);line-height:1.6;font-size:17px}
+a{color:var(--u)}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.demo-bar{background:#1f1b1c;color:#fff;font-size:14px;text-align:center;padding:8px 12px}
+.demo-bar b{color:var(--a)}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--garis)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ug);font-weight:800;font-size:17px;line-height:1.15}
+.logo .ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--u);color:var(--a);font-size:15px;border:3px solid var(--a)}
+nav.menu{display:none;gap:4px}
+nav.menu a{text-decoration:none;color:var(--teks);font-weight:600;font-size:15px;padding:8px 10px;border-radius:8px}
+nav.menu a:hover{background:#f6eee8}
+.btn{display:inline-block;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:13px 20px;font-size:16px;min-height:48px;border:2px solid transparent;cursor:pointer}
+.btn-u{background:var(--u);color:#fff}.btn-u:hover{background:var(--ug)}
+.btn-a{background:var(--a);color:#3b2a00}
+.btn-g{border-color:var(--u);color:var(--u);background:#fff}
+.btn-k{padding:9px 14px;min-height:42px;font-size:15px}
+.burger{background:none;border:2px solid var(--garis);border-radius:10px;width:46px;height:44px;font-size:13px;font-weight:700;color:var(--ug)}
+.mobile-nav{display:none;border-top:1px solid var(--garis);background:#fff}
+.mobile-nav.buka{display:block}
+.mobile-nav a{display:block;padding:13px 18px;border-bottom:1px solid var(--garis);text-decoration:none;color:var(--teks);font-weight:600}
+@media(min-width:900px){nav.menu{display:flex}.burger{display:none}.mobile-nav{display:none!important}}
+.hero{background:linear-gradient(135deg,var(--u),var(--ug));color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:24px;padding:44px 18px 48px;align-items:center}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.2fr 1fr}}
+.hero .pita{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(30px,6.5vw,50px);line-height:1.15;margin:14px 0 10px}
+.hero p{font-size:clamp(17px,3.5vw,20px);color:#f7e9e4;max-width:560px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero .cta .btn{flex:1 1 200px}
+.hero .btn-g{background:transparent;color:#fff;border-color:#fff}
+.fakta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+.fakta div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:14px}
+.fakta b{display:block;font-size:17px;color:var(--a)}
+section{padding:46px 0}
+section.alt{background:#fff;border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
+h2{font-size:clamp(25px,5vw,34px);line-height:1.2;color:var(--ug);margin-bottom:8px}
+.sub{color:var(--abu);margin-bottom:24px;max-width:680px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:680px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:20px}
+.kartu h3{font-size:19px;margin-bottom:6px;color:var(--ug)}
+.ikon{width:46px;height:46px;border-radius:12px;background:#fbf1e6;display:grid;place-items:center;margin-bottom:12px;color:var(--u)}
+.sambutan{display:grid;gap:22px;align-items:center}
+@media(min-width:760px){.sambutan{grid-template-columns:220px 1fr}}
+.foto-ph{aspect-ratio:1/1;border-radius:20px;background:repeating-linear-gradient(45deg,#f6eee8 0 12px,#fbf6f1 12px 24px);border:2px dashed #d9c7b8;display:grid;place-items:center;text-align:center;color:var(--abu);font-size:14px;padding:12px}
+blockquote{font-size:18px;border-left:5px solid var(--a);padding-left:16px;color:var(--teks)}
+.ttd{margin-top:12px;font-weight:700;color:var(--ug)}
+ul.cek{list-style:none}
+ul.cek li{position:relative;padding-left:30px;margin:9px 0}
+ul.cek li:before{content:"";position:absolute;left:5px;top:9px;width:12px;height:7px;border-left:3px solid var(--u);border-bottom:3px solid var(--u);transform:rotate(-45deg)}
+.guru .av{width:72px;height:72px;border-radius:50%;background:var(--u);color:var(--a);display:grid;place-items:center;font-weight:800;font-size:22px;margin-bottom:10px}
+.guru p{color:var(--abu);font-size:15px}
+.galeri{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.galeri{grid-template-columns:repeat(3,1fr)}}
+.galeri figure{background:#fff;border:1px solid var(--garis);border-radius:14px;overflow:hidden}
+.galeri figcaption{padding:9px 12px;font-size:14px;color:var(--abu)}
+.berita .tgl{font-size:13px;font-weight:700;color:var(--u);text-transform:uppercase;letter-spacing:.03em}
+.berita .label{display:inline-block;font-size:12px;font-weight:800;background:#fff3cf;color:#6b4e00;border-radius:6px;padding:2px 8px;margin-left:6px}
+.langkah{list-style:none;counter-reset:l}
+.langkah li{counter-increment:l;position:relative;padding:0 0 18px 54px}
+.langkah li:before{content:counter(l);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--u);color:#fff;display:grid;place-items:center;font-weight:800}
+.langkah li:after{content:"";position:absolute;left:18px;top:40px;bottom:2px;width:2px;background:var(--garis)}
+.langkah li:last-child:after{display:none}
+.langkah b{display:block;color:var(--ug)}
+.jadwal{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+.jadwal th,.jadwal td{padding:10px 12px;border-bottom:1px solid var(--garis);text-align:left}
+.jadwal th{background:#fbf1e6;color:var(--ug)}
+.prestasi .medali{width:40px;height:40px;border-radius:50%;background:var(--a);color:#3b2a00;display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+details{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:4px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:46px}
+details p{padding:0 0 14px;color:var(--abu)}
+.kontak-grid{display:grid;gap:16px}
+@media(min-width:760px){.kontak-grid{grid-template-columns:1fr 1fr}}
+.ph{background:#fff3cf;color:#6b4e00;border-radius:4px;padding:0 4px;font-family:ui-monospace,monospace;font-size:.9em}
+.cta-login{background:var(--u);color:#fff;border-radius:20px;padding:28px 22px;display:grid;gap:14px;align-items:center}
+@media(min-width:760px){.cta-login{grid-template-columns:1fr auto}}
+.cta-login h3{color:#fff;font-size:22px}
+.cta-login p{color:#f7e9e4}
+footer{background:#1f1b1c;color:#d9d0cc;padding:30px 0 40px;font-size:14px}
+footer a{color:var(--a)}
+footer .wrap{display:grid;gap:12px}
+:focus-visible{outline:3px solid #2849a6;outline-offset:2px}
+.btn-login .pdk{display:none}@media(max-width:520px){.btn-login .pjg{display:none}.btn-login .pdk{display:inline}.top .logo span:last-child{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media print{.demo-bar,header.top,.mobile-nav{display:none}.hero{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>Contoh template — Raya Group.</b> Sekolah, nama, berita, dan prestasi di halaman ini <b>fiktif</b> untuk peragaan.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#beranda"><span class="ic" data-cfg="logoTeks">HB</span><span data-cfg="namaPendek">MI Harapan Bangsa</span></a>
+    <nav class="menu" aria-label="Menu utama">
+      <a href="#profil">Profil</a><a href="#program">Program</a><a href="#guru">Guru</a><a href="#berita">Berita</a><a href="#ppdb">Pendaftaran</a><a href="#kontak">Kontak</a>
+    </nav>
+    <a class="btn btn-u btn-k btn-login" data-cfg-href="linkLogin" href="aplikasi/index.html"><span class="pjg">Login Raya Sekolah</span><span class="pdk">Login</span></a>
+    <button class="burger" aria-expanded="false" aria-controls="mnav" id="burger">MENU</button>
+  </div>
+  <div class="mobile-nav" id="mnav">
+    <a href="#profil">Profil</a><a href="#program">Program</a><a href="#guru">Guru</a><a href="#berita">Berita &amp; Pengumuman</a><a href="#ppdb">Pendaftaran Murid Baru</a><a href="#prestasi">Prestasi</a><a href="#faq">Tanya Jawab</a><a href="#kontak">Kontak</a><a data-cfg-href="linkLogin" href="aplikasi/index.html"><b>Login Raya Sekolah</b></a>
+  </div>
+</header>
+
+<main id="beranda">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pita" data-cfg="jenjang">Madrasah Ibtidaiyah (setara SD)</span>
+      <h1 data-cfg="namaSekolah">MI Contoh Harapan Bangsa</h1>
+      <p data-cfg="tagline">Belajar dengan gembira, tumbuh berakhlak mulia.</p>
+      <div class="cta">
+        <a class="btn btn-a" href="#ppdb">Info Pendaftaran</a>
+        <a class="btn btn-g" href="#profil">Kenali Sekolah Kami</a>
+      </div>
+      <div class="fakta">
+        <div>Berdiri sejak<b data-cfg="tahunBerdiri">2009</b></div>
+        <div>Akreditasi<b data-cfg="akreditasi">A (contoh)</b></div>
+        <div>Lokasi<b data-cfg="kota">Jawa Barat</b></div>
+        <div>Kurikulum<b>Merdeka</b></div>
+      </div>
+    </div>
+    <svg viewBox="0 0 400 300" role="img" aria-label="Ilustrasi gedung sekolah">
+      <rect x="0" y="230" width="400" height="70" fill="rgba(255,255,255,.12)"/>
+      <rect x="70" y="110" width="260" height="130" rx="6" fill="#fff"/>
+      <polygon points="60,115 200,40 340,115" fill="var(--a)"/>
+      <rect x="180" y="170" width="40" height="70" fill="var(--u)"/>
+      <g fill="#f6eee8"><rect x="95" y="135" width="45" height="35" rx="4"/><rect x="260" y="135" width="45" height="35" rx="4"/><rect x="95" y="185" width="45" height="35" rx="4"/><rect x="260" y="185" width="45" height="35" rx="4"/></g>
+      <line x1="200" y1="40" x2="200" y2="5" stroke="#fff" stroke-width="3"/>
+      <rect x="200" y="6" width="34" height="11" fill="#e23b3b"/><rect x="200" y="17" width="34" height="11" fill="#fff"/>
+      <circle cx="40" cy="215" r="26" fill="#5fa36f"/><rect x="37" y="225" width="6" height="20" fill="#8a5a3b"/>
+      <circle cx="365" cy="210" r="30" fill="#5fa36f"/><rect x="362" y="222" width="6" height="22" fill="#8a5a3b"/>
+    </svg>
+  </div>
+</div>
+
+<section id="profil">
+  <div class="wrap">
+    <h2>Sambutan Kepala Sekolah</h2>
+    <div class="sambutan">
+      <div class="foto-ph">Foto kepala sekolah<br>(diisi sekolah)</div>
+      <div>
+        <blockquote>Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di website <span data-cfg="namaSekolah">MI Contoh Harapan Bangsa</span>. Kami ingin setiap anak merasa aman, dihargai, dan senang belajar. Lewat website ini, Bapak/Ibu bisa mengikuti kegiatan sekolah, pengumuman, dan informasi pendaftaran dengan lebih mudah.</blockquote>
+        <div class="ttd" data-cfg="kepalaSekolah">[Nama Kepala Sekolah]</div>
+        <div style="color:var(--abu);font-size:15px">Kepala Sekolah</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap grid g2">
+    <div class="kartu">
+      <h3>Visi</h3>
+      <p>Terwujudnya generasi yang beriman, berakhlak mulia, cerdas, mandiri, dan peduli lingkungan.</p>
+    </div>
+    <div class="kartu">
+      <h3>Misi</h3>
+      <ul class="cek">
+        <li>Membiasakan ibadah dan akhlak baik setiap hari</li>
+        <li>Pembelajaran aktif, menyenangkan, dan berpusat pada murid</li>
+        <li>Mengembangkan bakat lewat ekstrakurikuler</li>
+        <li>Menjalin komunikasi terbuka dengan orang tua</li>
+        <li>Lingkungan sekolah yang aman dan bebas perundungan</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <h2>Program Unggulan</h2>
+    <p class="sub">Contoh program. Sekolah tinggal mengganti dengan program yang sebenarnya.</p>
+    <div class="grid g3">
+      <div class="kartu"><div class="ikon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M8 7h7"/></svg></div><h3>Tahfidz Juz 30</h3><p>Hafalan bertahap dengan setoran harian dan catatan perkembangan untuk orang tua.</p></div>
+      <div class="kartu"><div class="ikon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><h3>Literasi &amp; Numerasi</h3><p>15 menit membaca setiap pagi dan permainan matematika di kelas rendah.</p></div>
+      <div class="kartu"><div class="ikon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c4-3 7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 3 8 7 11z"/></svg></div><h3>Sekolah Hijau</h3><p>Kebun sekolah, bank sampah, dan kebiasaan membawa botol minum sendiri.</p></div>
+      <div class="kartu"><div class="ikon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Kelas Digital Dasar</h3><p>Mengenal komputer dan internet sehat secara bertahap, dengan pendampingan guru.</p></div>
+      <div class="kartu"><div class="ikon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg></div><h3>Ekstrakurikuler</h3><p>Pramuka, kaligrafi, futsal, dan seni. Jadwal diumumkan tiap awal semester.</p></div>
+      <div class="kartu"><div class="ikon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Sekolah Aman</h3><p>Tim pencegahan kekerasan (TPPK) dan kanal laporan rahasia untuk murid dan orang tua.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="guru" class="alt">
+  <div class="wrap">
+    <h2>Guru &amp; Tenaga Kependidikan</h2>
+    <p class="sub">Nama di bawah ini contoh. Foto guru bisa ditambahkan bila guru bersedia.</p>
+    <div class="grid g4 guru">
+      <div class="kartu"><div class="av">G1</div><h3>[Nama Guru]</h3><p>Wali Kelas 1 · Tematik</p></div>
+      <div class="kartu"><div class="av">G2</div><h3>[Nama Guru]</h3><p>Wali Kelas 4 · Matematika</p></div>
+      <div class="kartu"><div class="av">G3</div><h3>[Nama Guru]</h3><p>Al-Qur'an Hadis &amp; Tahfidz</p></div>
+      <div class="kartu"><div class="av">G4</div><h3>[Nama Guru]</h3><p>Guru BK · Tim TPPK</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galeri">
+  <div class="wrap">
+    <h2>Galeri Kegiatan</h2>
+    <p class="sub">Tempat foto kegiatan sekolah. Gunakan foto sendiri dan minta izin orang tua sebelum memuat wajah murid.</p>
+    <div class="galeri">
+      <figure><svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#f6eee8"/><rect x="60" y="60" width="180" height="100" rx="8" fill="var(--u)"/><path d="M150 70v80M70 110h160" stroke="var(--a)" stroke-width="6"/></svg><figcaption>Upacara &amp; apel pagi</figcaption></figure>
+      <figure><svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#eef6ef"/><circle cx="90" cy="120" r="40" fill="#5fa36f"/><circle cx="170" cy="105" r="50" fill="#4c8a5b"/><rect x="0" y="160" width="300" height="40" fill="#8a5a3b"/></svg><figcaption>Kebun sekolah</figcaption></figure>
+      <figure><svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#fff6dd"/><rect x="70" y="50" width="70" height="100" rx="4" fill="var(--u)"/><rect x="150" y="50" width="70" height="100" rx="4" fill="var(--a)"/><path d="M75 70h60M75 85h60M155 70h60M155 85h60" stroke="#fff" stroke-width="4"/></svg><figcaption>Pojok baca</figcaption></figure>
+      <figure><svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#eaf0fb"/><circle cx="150" cy="100" r="45" fill="none" stroke="#2849a6" stroke-width="8"/><path d="M150 55v90M105 100h90" stroke="#2849a6" stroke-width="5"/></svg><figcaption>Lomba &amp; olahraga</figcaption></figure>
+      <figure><svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#f6eee8"/><path d="M80 150 150 50l70 100z" fill="#5fa36f"/><path d="M60 150h180" stroke="var(--u)" stroke-width="8"/></svg><figcaption>Kegiatan pramuka</figcaption></figure>
+      <figure><svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#fbeff0"/><path d="M90 140c0-40 30-70 60-70s60 30 60 70" fill="none" stroke="var(--u)" stroke-width="8"/><circle cx="150" cy="65" r="12" fill="var(--a)"/></svg><figcaption>Pentas seni</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="berita" class="alt">
+  <div class="wrap">
+    <h2>Berita &amp; Pengumuman</h2>
+    <p class="sub">Contoh tulisan. Di versi berlangganan, pengumuman bisa diambil langsung dari aplikasi Raya Sekolah.</p>
+    <div class="grid g3 berita">
+      <article class="kartu"><div class="tgl">Contoh <span class="label">Pengumuman</span></div><h3>Jadwal Penilaian Akhir Semester</h3><p>Penilaian akhir semester ganjil berlangsung sesuai kalender sekolah. Kisi-kisi dibagikan wali kelas.</p></article>
+      <article class="kartu"><div class="tgl">Contoh <span class="label">Kegiatan</span></div><h3>Panen Perdana Kebun Sekolah</h3><p>Murid kelas 4 memanen kangkung dan cabai dari kebun sekolah, lalu belajar menghitung hasil panen.</p></article>
+      <article class="kartu"><div class="tgl">Contoh <span class="label">Info</span></div><h3>Pembagian Rapor</h3><p>Rapor dibagikan langsung oleh wali kelas kepada orang tua. Rapor tidak ditahan karena alasan apa pun.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ppdb">
+  <div class="wrap">
+    <h2>Pendaftaran Murid Baru</h2>
+    <p class="sub">Alur contoh. Sekolah menyesuaikan tanggal, syarat, dan rincian biaya. <b>Rincian biaya ditulis terbuka</b> supaya orang tua tidak bingung.</p>
+    <div class="grid g2">
+      <div>
+        <ol class="langkah">
+          <li><b>Isi formulir</b>Datang ke sekolah atau isi formulir daring yang disediakan sekolah.</li>
+          <li><b>Serahkan berkas</b>Fotokopi akta kelahiran, kartu keluarga, dan pas foto (sesuai ketentuan sekolah).</li>
+          <li><b>Observasi / pengenalan</b>Bukan tes masuk yang memberatkan, tapi perkenalan anak dan orang tua.</li>
+          <li><b>Pengumuman</b>Hasil diumumkan di website dan papan sekolah.</li>
+          <li><b>Daftar ulang</b>Orang tua menerima rincian biaya tertulis sebelum membayar ke rekening resmi sekolah.</li>
+        </ol>
+      </div>
+      <div>
+        <table class="jadwal">
+          <thead><tr><th>Tahap</th><th>Waktu</th></tr></thead>
+          <tbody>
+            <tr><td>Pendaftaran gelombang 1</td><td><span class="ph">[tanggal]</span></td></tr>
+            <tr><td>Observasi</td><td><span class="ph">[tanggal]</span></td></tr>
+            <tr><td>Pengumuman</td><td><span class="ph">[tanggal]</span></td></tr>
+            <tr><td>Daftar ulang</td><td><span class="ph">[tanggal]</span></td></tr>
+          </tbody>
+        </table>
+        <div class="kartu" style="margin-top:14px">
+          <h3>Rincian biaya</h3>
+          <p>Diisi sekolah secara terbuka: biaya pendaftaran, seragam, buku, dan SPP per bulan. <span class="ph">(contoh: rincian biaya sekolah ditulis di sini)</span></p>
+          <p style="margin-top:8px;font-size:15px;color:var(--abu)">Pembayaran hanya ke rekening/QRIS resmi atas nama sekolah.</p>
+        </div>
+        <a class="btn btn-u" style="width:100%;margin-top:14px" data-cfg-href="linkWA" href="#kontak">Tanya Pendaftaran via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prestasi" class="alt">
+  <div class="wrap">
+    <h2>Prestasi</h2>
+    <p class="sub">Contoh susunan. Isi hanya dengan prestasi yang benar-benar diraih sekolah.</p>
+    <div class="grid g3 prestasi">
+      <div class="kartu"><div class="medali">1</div><h3>[Nama lomba]</h3><p>[Tingkat] · [Tahun] · [Nama murid/tim, dengan izin orang tua]</p></div>
+      <div class="kartu"><div class="medali">2</div><h3>[Nama lomba]</h3><p>[Tingkat] · [Tahun]</p></div>
+      <div class="kartu"><div class="medali">3</div><h3>[Nama lomba]</h3><p>[Tingkat] · [Tahun]</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Tanya Jawab</h2>
+    <details><summary>Jam belajar sekolah pukul berapa?</summary><p>Contoh: Senin–Jumat pukul 07.00–12.30. Sekolah mengganti dengan jam sebenarnya.</p></details>
+    <details><summary>Bagaimana orang tua memantau kehadiran dan nilai anak?</summary><p>Lewat aplikasi Raya Sekolah: orang tua melihat kehadiran, nilai yang sudah dirilis, tagihan, dan pengumuman anaknya sendiri dari HP.</p></details>
+    <details><summary>Apakah rapor ditahan bila ada tunggakan?</summary><p>Tidak. Rapor dan ijazah tidak ditahan karena tunggakan. Bila ada kesulitan biaya, silakan bicara dengan sekolah.</p></details>
+    <details><summary>Ke mana melapor bila anak mengalami perundungan?</summary><p>Ke wali kelas, guru BK/TPPK, atau lewat menu laporan rahasia di aplikasi Raya Sekolah. Identitas pelapor dijaga.</p></details>
+    <details><summary>Apakah ada program beasiswa atau keringanan?</summary><p>Diisi sekolah sesuai kebijakan masing-masing.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-login">
+      <div>
+        <h3>Guru, orang tua, dan staf</h3>
+        <p>Masuk ke aplikasi Raya Sekolah untuk absensi, nilai, tagihan, dan pengumuman.</p>
+      </div>
+      <a class="btn btn-a" data-cfg-href="linkLogin" href="aplikasi/index.html">Login Raya Sekolah</a>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="alt">
+  <div class="wrap">
+    <h2>Kontak &amp; Lokasi</h2>
+    <div class="kontak-grid">
+      <div class="kartu">
+        <p><b>Alamat:</b> <span class="ph" data-cfg="alamat">[Alamat lengkap sekolah]</span></p>
+        <p><b>Telepon:</b> <span class="ph" data-cfg="telepon">[telepon sekolah]</span></p>
+        <p><b>Email:</b> <span class="ph" data-cfg="email">[email sekolah]</span></p>
+        <p style="margin-top:10px"><a class="btn btn-u btn-k" data-cfg-href="linkWA" href="#kontak">Chat WhatsApp Sekolah</a>
+        <a class="btn btn-g btn-k" data-cfg-href="linkPeta" href="#kontak">Buka Google Maps</a></p>
+      </div>
+      <div class="foto-ph" style="aspect-ratio:16/9">Tempat peta lokasi sekolah<br>(tautan Google Maps sekolah)</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff" data-cfg="namaSekolah">MI Contoh Harapan Bangsa</b> · <span data-cfg="kota">Jawa Barat</span></div>
+    <div>Contoh template website sekolah oleh Raya Group. Seluruh isi bersifat fiktif sampai diganti dengan data sekolah.</div>
+    <div>© <span id="tahun">2026</span> Raya Group</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var r=document.documentElement.style;
+  r.setProperty('--u',CONFIG.warnaUtama);r.setProperty('--ug',CONFIG.warnaUtamaGelap);
+  r.setProperty('--a',CONFIG.warnaAksen);r.setProperty('--latar',CONFIG.warnaLatar);
+  document.querySelectorAll('[data-cfg]').forEach(function(el){var k=el.getAttribute('data-cfg');if(CONFIG[k]!=null)el.textContent=CONFIG[k];});
+  document.querySelectorAll('[data-cfg-href]').forEach(function(el){var v=CONFIG[el.getAttribute('data-cfg-href')];if(v&&v.charAt(0)!=='['){el.setAttribute('href',v);}});
+  document.title=CONFIG.namaSekolah+' — Contoh Template Website Sekolah (Raya Group)';
+  document.getElementById('tahun').textContent=new Date().getFullYear();
+  var b=document.getElementById('burger'),m=document.getElementById('mnav');
+  b.addEventListener('click',function(){var o=m.classList.toggle('buka');b.setAttribute('aria-expanded',o);});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('buka');b.setAttribute('aria-expanded',false);});});
+})();
+</script>
+</body>
+</html>
