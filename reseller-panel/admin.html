@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Panel Admin – PanelKu (Demo)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<div class="wrap">
+  <div class="login card" id="login">
+    <h2>Masuk Admin</h2><p class="note" style="margin-bottom:14px">Demo: tidak perlu password asli.</p>
+    <div class="field"><label>Email admin</label><input value="admin@contoh.id" disabled></div>
+    <div class="field"><label>Password</label><input type="password" value="demo1234" disabled></div>
+    <button class="btn btn-p" style="width:100%" onclick="enter()">Masuk sebagai Admin Demo</button>
+  </div>
+</div>
+<div class="wrap side hide" id="app">
+  <div class="sidenav" id="sn">
+    <a data-v="ring" class="on">Ringkasan</a><a data-v="prod">Produk &amp; Markup</a><a data-v="sync">Sinkron API Provider</a><a data-v="mem">Member &amp; Level</a><a data-v="pg">Payment Gateway</a><a data-v="dep">Riwayat Deposit</a>
+  </div>
+  <div>
+    <div id="v-ring">
+      <h2>Ringkasan Usaha</h2><p class="note" style="margin-bottom:16px">Semua angka di halaman admin adalah <b>angka contoh</b> untuk demo.</p>
+      <div class="grid g4">
+        <div class="card kpi"><span>Omzet hari ini</span><b>Rp4.820.500</b><span class="up">contoh</span></div>
+        <div class="card kpi"><span>Profit hari ini</span><b>Rp386.200</b><span class="up">contoh</span></div>
+        <div class="card kpi"><span>Transaksi sukses</span><b>214</b><span class="up">contoh</span></div>
+        <div class="card kpi"><span>Saldo di provider</span><b>Rp7.150.000</b><span class="note">contoh</span></div>
+      </div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card"><h3>Omzet 7 hari (contoh, juta Rp)</h3><div class="chart" id="chart" style="margin-bottom:22px"></div></div>
+        <div class="card"><h3>Penjualan per kategori (contoh)</h3><div id="pc" style="margin-top:10px"></div></div>
+      </div>
+    </div>
+
+    <div id="v-prod" class="hide">
+      <h2>Kelola Produk &amp; Markup</h2>
+      <div class="card" style="margin:12px 0">
+        <div class="grid g3" style="align-items:end">
+          <div class="field" style="margin:0"><label>Markup Harga Member (%)</label><input id="mkM" type="number" value="8" step="0.5"></div>
+          <div class="field" style="margin:0"><label>Markup Harga Reseller (%)</label><input id="mkR" type="number" value="4" step="0.5"></div>
+          <button class="btn btn-p" onclick="applyMk()">Terapkan ke Semua Produk</button>
+        </div>
+        <p class="note" style="margin-top:8px">Harga jual dihitung otomatis dari harga modal provider + markup, dibulatkan ke Rp50 terdekat. Margin profit tampil per produk.</p>
+      </div>
+      <div class="toolbar"><select id="pcat" style="max-width:260px"></select></div>
+      <div class="tbl" id="ptbl"></div>
+    </div>
+
+    <div id="v-sync" class="hide">
+      <h2>Sinkron Produk dari API Provider</h2><p class="note" style="margin:6px 0 14px">Simulasi. Versi asli menarik daftar produk &amp; harga modal dari API provider pilihan pemilik.</p>
+      <div class="card">
+        <div class="grid g3" style="align-items:end;margin-bottom:12px">
+          <div class="field" style="margin:0"><label>Provider</label><select><option>Provider A (contoh)</option><option>Provider B (contoh)</option></select></div>
+          <div class="field" style="margin:0"><label>Mode</label><select><option>Update harga &amp; status</option><option>Tambah produk baru</option></select></div>
+          <button class="btn btn-p" id="syncBtn" onclick="sync()">Sinkronkan Sekarang</button>
+        </div>
+        <div class="log" id="log">Siap. Klik "Sinkronkan Sekarang".</div>
+      </div>
+    </div>
+
+    <div id="v-mem" class="hide">
+      <h2>Member &amp; Level Reseller</h2>
+      <div class="grid g3" style="margin:12px 0">
+        <div class="card"><h3>Member</h3><p>Harga Member · tanpa syarat</p></div>
+        <div class="card"><h3>Reseller</h3><p>Harga Reseller · contoh syarat: deposit Rp100.000</p></div>
+        <div class="card"><h3>H2H / API</h3><p>Akses API · contoh syarat: transaksi 500/bulan</p></div>
+      </div>
+      <div class="tbl" id="mtbl"></div>
+    </div>
+
+    <div id="v-pg" class="hide">
+      <h2>Pengaturan Payment Gateway</h2>
+      <p class="note" style="margin:6px 0 14px">Kolom berisi placeholder. Pada versi asli, akun payment gateway <b>diisi atas nama pemilik usaha</b> (lolos verifikasi/KYC penyedia), dan kunci rahasia disimpan di server, bukan di halaman.</p>
+      <div class="grid g2">
+        <div class="card">
+          <div class="field"><label>Penyedia</label><select><option>Pilih penyedia (mis. Tripay / Midtrans / Xendit / Duitku)</option></select></div>
+          <div class="field"><label>Merchant Code</label><input placeholder="CONTOH-MERCHANT-CODE" class="ph"></div>
+          <div class="field"><label>API Key</label><input placeholder="••••••••••••• (diisi pemilik usaha)" class="ph"></div>
+          <div class="field"><label>Private Key</label><input placeholder="••••••••••••• (diisi pemilik usaha)" class="ph"></div>
+          <div class="field"><label>Callback URL</label><input value="https://domain-anda.id/api/callback" disabled></div>
+          <div class="field"><label>Mode</label><select><option>Sandbox (uji coba)</option><option>Production</option></select></div>
+          <button class="btn btn-p" onclick="toast('Demo: pengaturan tidak disimpan')">Simpan Pengaturan</button>
+        </div>
+        <div class="card">
+          <h3>Metode pembayaran aktif</h3>
+          <div id="pml" style="margin-top:10px"></div>
+          <p class="note" style="margin-top:10px">Biaya layanan per metode bisa dibebankan ke pembeli atau ditanggung toko.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="v-dep" class="hide">
+      <h2>Riwayat Deposit Member</h2>
+      <div class="tbl" style="margin-top:12px" id="dtbl"></div>
+    </div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+<script>
+layout('admin.html');
+function enter(){ $('#login').parentElement.classList.add('hide'); $('#app').classList.remove('hide'); S.set('admin',1); render(); }
+if(S.get('admin',0) || location.hash) enter();
+function view(v){ $$('[id^=v-]').forEach(e=>e.classList.add('hide')); $('#v-'+v).classList.remove('hide'); $$('#sn a').forEach(a=>a.classList.toggle('on',a.dataset.v===v)); }
+$$('#sn a').forEach(a=>a.onclick=()=>view(a.dataset.v));
+const r50 = n=>Math.ceil(n/50)*50;
+let mk = {m:8,r:4};
+function applyMk(){ mk = {m:+$('#mkM').value||0, r:+$('#mkR').value||0}; PRODUCTS.forEach(p=>{p.member=r50(p.modal*(1+mk.m/100)); p.reseller=r50(p.modal*(1+mk.r/100));}); renderProd(); toast('Markup diterapkan (simulasi)'); }
+function renderProd(){
+  const c = $('#pcat').value;
+  $('#ptbl').innerHTML = '<table><thead><tr><th>Kode</th><th>Produk</th><th>Modal</th><th>Harga Member</th><th>Margin</th><th>Harga Reseller</th><th>Margin</th><th>Status</th></tr></thead><tbody>' +
+   PRODUCTS.filter(p=>c==='all'||p.cat===c).map(p=>`<tr><td class="m">${p.id}</td><td>${p.name}</td><td>${rp(p.modal)}</td><td>${rp(p.member)}</td><td><span class="badge b-ok">${((p.member-p.modal)/p.member*100).toFixed(1)}%</span></td><td>${rp(p.reseller)}</td><td><span class="badge b-ok">${((p.reseller-p.modal)/p.reseller*100).toFixed(1)}%</span></td><td>${p.stok==='Tersedia'?'<span class="badge b-blue">Aktif</span>':'<span class="badge b-wait">Terbatas</span>'}</td></tr>`).join('') + '</tbody></table>';
+}
+function render(){
+  const d = [3.1,3.8,3.4,4.6,4.2,5.3,4.8], days=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+  $('#chart').innerHTML = d.map((v,i)=>`<div style="height:${v/5.5*100}%" title="Rp${v} jt"><span>${days[i]}</span></div>`).join('');
+  const pc = [['Voucher Game',38],['Pulsa & Paket Data',27],['Top-up E-Wallet',18],['Nomor Virtual OTP',11],['Aplikasi Premium',6]];
+  $('#pc').innerHTML = pc.map(([n,v])=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${n}</span><span>${v}%</span></div><div style="height:8px;background:var(--bg2);border-radius:9px;margin-top:4px"><div style="height:100%;width:${v}%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:9px"></div></div></div>`).join('');
+  $('#pcat').innerHTML = '<option value="all">Semua kategori</option>' + CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join(''); $('#pcat').onchange = renderProd; renderProd();
+  const mem = [['MBR-0001','Member Contoh 1','Reseller',1250000,312],['MBR-0002','Member Contoh 2','H2H / API',4800000,1530],['MBR-0003','Member Contoh 3','Member',85000,14],['MBR-0004','Member Contoh 4','Reseller',420000,96],['MBR-0005','Member Contoh 5','Member',20000,3]];
+  $('#mtbl').innerHTML = '<table><thead><tr><th>ID</th><th>Nama</th><th>Level</th><th>Saldo</th><th>Transaksi</th><th>Aksi</th></tr></thead><tbody>' + mem.map(m=>`<tr><td class="m">${m[0]}</td><td>${m[1]}</td><td><select style="width:auto;padding:5px 8px" onchange="toast('Level diubah (simulasi)')">${['Member','Reseller','H2H / API'].map(l=>`<option ${l===m[2]?'selected':''}>${l}</option>`).join('')}</select></td><td>${rp(m[3])}</td><td>${m[4]}</td><td><button class="btn btn-o btn-s" onclick="toast('Demo: detail member')">Detail</button></td></tr>`).join('') + '</tbody></table>';
+  $('#pml').innerHTML = PAYMENTS.map(p=>`<div class="sum"><span><span class="badge b-blue">${p.name}</span> <span class="note">${p.info}</span></span><span>${p.fee?(p.fee*100).toFixed(1)+'%':p.feeFlat?rp(p.feeFlat):'Gratis'} <input type="checkbox" checked style="width:auto;margin-left:6px"></span></div>`).join('');
+  const dl = [['DEP1214','13 Des 2026 08:10','MBR-0002',1000000,'VA BCA','Dibayar'],['DEP1213','13 Des 2026 07:55','MBR-0004',100000,'QRIS','Dibayar'],['DEP1212','12 Des 2026 23:41','MBR-0003',50000,'DANA','Menunggu Bayar'],['DEP1209','12 Des 2026 18:20','MBR-0001',200000,'QRIS','Dibayar'],['DEP1201','12 Des 2026 11:03','MBR-0005',20000,'QRIS','Gagal']];
+  $('#dtbl').innerHTML = '<table><thead><tr><th>ID</th><th>Waktu</th><th>Member</th><th>Nominal</th><th>Metode</th><th>Status</th></tr></thead><tbody>' + dl.map(d=>`<tr><td class="m">${d[0]}</td><td>${d[1]}</td><td class="m">${d[2]}</td><td>${rp(d[3])}</td><td>${d[4]}</td><td>${statusBadge(d[5])}</td></tr>`).join('') + '</tbody></table>';
+}
+function sync(){
+  const b=$('#syncBtn'), l=$('#log'); b.disabled=true; l.textContent='';
+  const lines=['> Menghubungi API provider (simulasi)…','> Autentikasi berhasil (contoh)','> Mengambil daftar produk… 22 produk','> Membandingkan harga modal…','  ~ PLS-T10  modal Rp10.150 (tetap)','  ~ GM-ML86  modal Rp19.800 → Rp19.750','  ~ EW-DN50  modal Rp50.300 (tetap)','  + 0 produk baru','> Menghitung ulang harga jual dengan markup aktif…','> Selesai: 1 harga diperbarui, 21 tidak berubah (simulasi).'];
+  lines.forEach((t,i)=>setTimeout(()=>{l.textContent+=t+'\n'; l.scrollTop=l.scrollHeight; if(i===lines.length-1){b.disabled=false;toast('Sinkron selesai (simulasi)')}}, 450*(i+1)));
+}
+</script>
+</body></html>

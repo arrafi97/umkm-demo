@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Dashboard Member – PanelKu (Demo)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<div class="wrap side">
+  <div class="sidenav" id="sn">
+    <a data-v="home" class="on">Ringkasan</a><a data-v="deposit">Deposit Saldo</a><a data-v="riwayat">Riwayat Transaksi</a><a data-v="status">Cek Status Pesanan</a><a href="docs.html">API Key &amp; Dokumentasi</a>
+  </div>
+  <div>
+    <div id="v-home">
+      <h2>Halo, Member Demo</h2><p class="note" style="margin-bottom:16px">Akun contoh · Level <span class="badge b-blue">Reseller</span></p>
+      <div class="grid g3">
+        <div class="card kpi" style="background:linear-gradient(135deg,#1d4ed8,#0891b2);border:0"><span style="color:#dbeafe">Saldo</span><b id="sal"></b><button class="btn btn-o btn-s" style="margin-top:8px;background:rgba(255,255,255,.15);border:0" onclick="view('deposit')">+ Deposit</button></div>
+        <div class="card kpi"><span>Transaksi bulan ini</span><b id="cnt"></b><span class="note">data contoh</span></div>
+        <div class="card kpi"><span>Total belanja</span><b id="tot"></b><span class="note">data contoh</span></div>
+      </div>
+      <h3 style="margin:22px 0 10px">Transaksi Terakhir</h3><div class="tbl" id="last"></div>
+      <div class="cta-row" style="margin-top:16px"><a class="btn btn-p" href="katalog.html">Order Produk</a></div>
+    </div>
+
+    <div id="v-deposit" class="hide">
+      <h2>Deposit Saldo</h2><p class="note" style="margin-bottom:16px">Simulasi halaman payment gateway. Tidak ada uang yang ditarik.</p>
+      <div class="grid g2">
+        <div class="card" id="depForm">
+          <div class="field"><label>Nominal deposit</label><input id="amt" type="number" min="10000" step="1000" value="100000"></div>
+          <div class="toolbar" id="quick"></div>
+          <div class="field"><label>Metode</label><select id="dm"></select></div>
+          <button class="btn btn-p" style="width:100%" onclick="dep()">Buat Tagihan Deposit</button>
+          <p class="note" style="margin-top:8px">Minimal deposit Rp10.000 (contoh aturan).</p>
+        </div>
+        <div class="card" id="gw" style="text-align:center"><p class="note" style="margin-top:40px">Tagihan akan tampil di sini.</p></div>
+      </div>
+      <h3 style="margin:22px 0 10px">Riwayat Deposit</h3><div class="tbl" id="deps"></div>
+    </div>
+
+    <div id="v-riwayat" class="hide">
+      <h2>Riwayat Transaksi</h2>
+      <div class="toolbar" style="margin-top:12px"><input id="fq" placeholder="Cari invoice / produk" style="flex:2"><select id="fs" style="flex:1"><option value="">Semua status</option><option>Sukses</option><option>Pending</option><option>Refund</option></select></div>
+      <div class="tbl" id="all"></div>
+    </div>
+
+    <div id="v-status" class="hide">
+      <h2>Cek Status Pesanan</h2>
+      <div class="card" style="margin-top:12px;max-width:520px">
+        <div class="field"><label>Nomor invoice</label><input id="si" placeholder="contoh: INV20480990"></div>
+        <button class="btn btn-p" onclick="cek()">Cek Status</button>
+        <div id="sr" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+<script>
+layout('dashboard.html');
+function view(v){ $$('[id^=v-]').forEach(e=>e.classList.add('hide')); $('#v-'+v).classList.remove('hide'); $$('#sn a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v)); render(); }
+$$('#sn a[data-v]').forEach(a=>a.onclick=()=>view(a.dataset.v));
+const row = t=>`<tr><td class="m">${t.inv}</td><td>${t.time}</td><td>${t.prod}</td><td>${t.target}</td><td>${rp(t.total)}</td><td>${statusBadge(t.status)}</td></tr>`;
+const head = '<table><thead><tr><th>Invoice</th><th>Waktu</th><th>Produk</th><th>Tujuan</th><th>Total</th><th>Status</th></tr></thead><tbody>';
+const SEED_DEP = [{id:'DEP1209',time:'12 Des 2026 18:20',amt:200000,m:'QRIS',status:'Dibayar'},{id:'DEP1188',time:'10 Des 2026 10:02',amt:100000,m:'VA BCA',status:'Dibayar'}];
+function render(){
+  const tx = txList();
+  $('#sal').textContent = rp(saldo()); $('#cnt').textContent = tx.length; $('#tot').textContent = rp(tx.filter(t=>t.status==='Sukses').reduce((a,b)=>a+b.total,0));
+  $('#last').innerHTML = head + tx.slice(0,5).map(row).join('') + '</tbody></table>';
+  const q = $('#fq').value.toLowerCase(), s = $('#fs').value;
+  $('#all').innerHTML = head + tx.filter(t=>(!s||t.status===s)&&(!q||(t.inv+t.prod).toLowerCase().includes(q))).map(row).join('') + '</tbody></table>';
+  $('#deps').innerHTML = '<table><thead><tr><th>ID</th><th>Waktu</th><th>Nominal</th><th>Metode</th><th>Status</th></tr></thead><tbody>' + S.get('deps',SEED_DEP).map(d=>`<tr><td class="m">${d.id}</td><td>${d.time}</td><td>${rp(d.amt)}</td><td>${d.m}</td><td>${statusBadge(d.status)}</td></tr>`).join('') + '</tbody></table>';
+}
+$('#fq').oninput = render; $('#fs').onchange = render;
+$('#dm').innerHTML = PAYMENTS.filter(p=>p.id!=='saldo').map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+$('#quick').innerHTML = [50000,100000,250000,500000].map(v=>`<button class="btn btn-o btn-s" onclick="$('#amt').value=${v}">${rp(v)}</button>`).join('');
+let pend = null;
+function dep(){
+  const a = +$('#amt').value; if(!(a>=10000)){toast('Minimal deposit Rp10.000');return}
+  const m = PAYMENTS.find(p=>p.id===$('#dm').value); const uniq = Math.floor(Math.random()*300)+1;
+  pend = {id:'DEP'+(Date.now()%10000),amt:a,m:m.name};
+  $('#gw').innerHTML = `<span class="badge b-wait">Menunggu Bayar</span><p class="note" style="margin-top:10px">Payment gateway (simulasi)</p><h2 style="margin:6px 0">${rp(a)}</h2><p class="note">${m.name} · ID ${pend.id}</p>${m.id.startsWith('va')?'<h3 class="m" style="margin:12px 0">8808 0000 9876 5432</h3>':'<div class="qr" style="background:repeating-conic-gradient(#0b1020 0 25%,#fff 0 50%) 0 0/18px 18px"></div>'}<p class="note">Kode unik verifikasi: ${uniq} (contoh)</p><button class="btn btn-ok" style="margin-top:12px" onclick="depPaid()">Simulasikan Pembayaran Berhasil</button>`;
+}
+function depPaid(){
+  $('#gw').innerHTML = '<div class="spin"></div><p class="note">Menunggu callback payment gateway…</p>';
+  setTimeout(()=>{ S.set('saldo', saldo()+pend.amt); const d = S.get('deps',SEED_DEP); const now=new Date(); d.unshift({id:pend.id,time:now.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+' '+now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),amt:pend.amt,m:pend.m,status:'Dibayar'}); S.set('deps',d);
+    $('#gw').innerHTML = `<span class="badge b-ok">Dibayar</span><h3 style="margin-top:10px">Saldo bertambah ${rp(pend.amt)}</h3><p class="note">Saldo sekarang ${rp(saldo())} (contoh)</p>`; render(); toast('Deposit berhasil (simulasi)'); },1600);
+}
+function cek(){ const v = $('#si').value.trim().toUpperCase(); const t = txList().find(x=>x.inv===v); $('#sr').innerHTML = t ? `<div class="sum"><span>Produk</span><span>${t.prod}</span></div><div class="sum"><span>Tujuan</span><span>${t.target}</span></div><div class="sum"><span>Total</span><span>${rp(t.total)}</span></div><div class="sum"><span>Status</span><span>${statusBadge(t.status)}</span></div>` : '<p class="note">Invoice tidak ditemukan. Coba INV20480990.</p>'; }
+const h = location.hash.replace('#',''); view(['deposit','riwayat','status'].includes(h)?h:'home');
+</script>
+</body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Katalog Produk – PanelKu (Demo)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<div class="wrap">
+  <div class="page-head"><h2>Katalog Produk</h2><p>Harga contoh. Harga Reseller berlaku untuk akun level Reseller.</p></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="toolbar">
+    <input id="q" placeholder="Cari produk… (contoh: diamond, telkomsel, DANA)" style="flex:2;min-width:200px">
+    <select id="sort" style="flex:1;min-width:150px"><option value="">Urutkan: default</option><option value="asc">Harga termurah</option><option value="desc">Harga termahal</option></select>
+  </div>
+  <p class="note" id="count" style="margin-bottom:10px"></p>
+  <div class="grid g3" id="list" style="margin-bottom:40px"></div>
+</div>
+<script src="assets/app.js"></script>
+<script>
+layout('katalog.html');
+let cur = new URLSearchParams(location.search).get('cat') || 'all';
+function tabs(){ $('#tabs').innerHTML = [{id:'all',name:'Semua'},...CATS].map(c=>`<div class="tab ${cur===c.id?'on':''}" data-c="${c.id}">${c.name}</div>`).join(''); $$('.tab').forEach(t=>t.onclick=()=>{cur=t.dataset.c;tabs();render()}); }
+function render(){
+  const q = $('#q').value.toLowerCase().trim(); const s = $('#sort').value;
+  let l = PRODUCTS.filter(p=>(cur==='all'||p.cat===cur)&&(!q||p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)));
+  if(s==='asc') l.sort((a,b)=>a.member-b.member); if(s==='desc') l.sort((a,b)=>b.member-a.member);
+  $('#count').textContent = l.length + ' produk ditemukan';
+  $('#list').innerHTML = l.map(p=>`<div class="card prod">
+    <div class="top"><div><span class="badge b-blue">${catName(p.cat)}</span><h3 style="margin-top:7px">${p.name}</h3><p class="note m">${p.id} · ${p.stok}</p></div></div>
+    <div class="prices"><div><small>Harga Member</small><b>${rp(p.member)}</b></div><div class="rs"><small>Harga Reseller</small><b>${rp(p.reseller)}</b></div></div>
+    <a class="btn btn-p btn-s" href="order.html?p=${p.id}">Beli</a></div>`).join('') || '<p class="note">Produk tidak ditemukan.</p>';
+}
+$('#q').oninput = render; $('#sort').onchange = render; tabs(); render();
+</script>
+</body></html>

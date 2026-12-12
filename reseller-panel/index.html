@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>PanelKu – Panel Reseller Produk Digital (Demo)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill">Panel reseller + payment gateway otomatis</span>
+    <h1>Jualan produk digital <span>otomatis 24 jam</span> dari satu panel</h1>
+    <p class="lead">Nomor virtual OTP, pulsa &amp; paket data, voucher game, top-up e-wallet, dan aplikasi premium berlisensi. Bayar via QRIS, Virtual Account, atau e-wallet, lalu pesanan diproses otomatis lewat API.</p>
+    <div class="cta-row"><a class="btn btn-p" href="katalog.html">Lihat Katalog</a><a class="btn btn-o" href="dashboard.html">Daftar Gratis</a></div>
+    <div class="stats"><div><b>5</b><span>Kategori produk</span></div><div><b>22</b><span>Produk contoh</span></div><div><b>6</b><span>Metode bayar</span></div><div><b>REST</b><span>API untuk reseller</span></div></div>
+    <p class="note" style="margin-top:12px">Angka di atas menunjukkan isi demo ini, bukan statistik usaha.</p>
+  </div>
+  <div class="mock">
+    <div class="bal"><small>Saldo akun (contoh)</small><b>Rp250.000</b><small>Level: Reseller</small></div>
+    <div class="row"><span>Mobile Legends 86 Diamond</span><span class="badge b-ok">Sukses</span></div>
+    <div class="row"><span>Pulsa Telkomsel 10.000</span><span class="badge b-ok">Sukses</span></div>
+    <div class="row"><span>Data Telkomsel 15GB</span><span class="badge b-wait">Pending</span></div>
+    <div class="row"><span>Top-up DANA 50.000</span><span class="badge b-blue">Proses</span></div>
+  </div>
+</div></section>
+
+<section id="kategori"><div class="wrap">
+  <div class="sec-head"><h2>Kategori Produk</h2><p>Pilih kategori, harga member &amp; reseller tampil berdampingan.</p></div>
+  <div class="grid g5" id="cats"></div>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="wrap">
+  <div class="sec-head"><h2>Cara Order</h2><p>Empat langkah, tanpa chat admin.</p></div>
+  <div class="grid g4">
+    <div class="card step"><div class="n">1</div><h3>Pilih produk</h3><p>Cari di katalog atau filter per kategori.</p></div>
+    <div class="card step"><div class="n">2</div><h3>Isi tujuan</h3><p>Nomor HP, User ID game, atau email akun.</p></div>
+    <div class="card step"><div class="n">3</div><h3>Bayar</h3><p>QRIS, VA bank, e-wallet, atau potong saldo.</p></div>
+    <div class="card step"><div class="n">4</div><h3>Otomatis terkirim</h3><p>Status berubah sendiri, invoice langsung jadi.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>Keunggulan Panel</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Proses otomatis via API</h3><p>Order diteruskan ke API provider, status &amp; serial number kembali otomatis.</p></div>
+    <div class="card"><h3>Payment gateway terintegrasi</h3><p>Pembayaran terverifikasi otomatis, tanpa cek mutasi manual.</p></div>
+    <div class="card"><h3>Harga bertingkat</h3><p>Harga Member dan Harga Reseller, markup diatur admin dari panel.</p></div>
+    <div class="card"><h3>API untuk reseller</h3><p>Reseller bisa menyambungkan website/bot mereka sendiri ke panel ini.</p></div>
+    <div class="card"><h3>Deposit saldo</h3><p>Isi saldo sekali, belanja berkali-kali tanpa biaya admin per transaksi.</p></div>
+    <div class="card"><h3>Panel admin lengkap</h3><p>Omzet, profit, produk, member, dan riwayat deposit dalam satu layar.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta-box">
+  <h2>Mulai jadi reseller hari ini</h2><p>Daftar gratis, deposit saldo, dan dapat Harga Reseller.</p>
+  <a class="btn btn-o" style="background:#fff;color:#0b1a3a;border:0" href="dashboard.html">Daftar &amp; Masuk Dashboard</a>
+</div></div></section>
+
+<script src="assets/app.js"></script>
+<script>
+layout('index.html');
+$('#cats').innerHTML = CATS.map(c=>`<a class="card cat" href="katalog.html?cat=${c.id}"><div class="ic ${c.ic}">${c.short}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('');
+</script>
+</body></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Dokumentasi API Reseller – PanelKu (Demo)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<div class="wrap" style="max-width:900px;padding-bottom:40px">
+  <div class="page-head"><h2>Dokumentasi API Reseller</h2><p><span class="badge b-wait">CONTOH</span> Endpoint di bawah adalah contoh rancangan. Base URL, kunci, dan format akhir mengikuti sistem asli.</p></div>
+  <div class="card" style="margin-bottom:14px">
+    <h3>Autentikasi</h3>
+    <p>Setiap request memakai metode POST dengan body JSON berisi <span class="m">api_id</span> dan <span class="m">api_key</span> dari menu Dashboard &gt; API Key. Akses API untuk akun level H2H / API, dengan whitelist IP.</p>
+    <pre class="code">Base URL : https://domain-anda.id/api   (contoh)
+Header   : Content-Type: application/json</pre>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <h3><span class="method post">POST</span><span class="m">/api/profile</span></h3><p>Cek saldo dan level akun.</p>
+<pre class="code">// Request
+{ "api_id": "CONTOH123", "api_key": "kunci-contoh" }
+
+// Response
+{ "status": true, "data": { "username": "member_demo", "level": "reseller", "saldo": 250000 } }</pre>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <h3><span class="method post">POST</span><span class="m">/api/products</span></h3><p>Daftar produk dan harga sesuai level akun. Filter opsional <span class="m">category</span>.</p>
+<pre class="code">// Request
+{ "api_id": "CONTOH123", "api_key": "kunci-contoh", "category": "game" }
+
+// Response
+{ "status": true, "data": [
+  { "code": "GM-ML86", "name": "Mobile Legends 86 Diamond", "price": 20800, "status": "available" },
+  { "code": "GM-FF140", "name": "Free Fire 140 Diamond", "price": 19300, "status": "available" }
+] }</pre>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <h3><span class="method post">POST</span><span class="m">/api/order</span></h3><p>Buat pesanan. Saldo dipotong saat pesanan dibuat dan dikembalikan otomatis jika gagal.</p>
+<pre class="code">// Request
+{ "api_id": "CONTOH123", "api_key": "kunci-contoh",
+  "code": "GM-ML86", "target": "1234567", "zone": "2011", "ref_id": "TRX-0001" }
+
+// Response
+{ "status": true, "data": { "invoice": "INV20481102", "ref_id": "TRX-0001",
+  "price": 20800, "status": "pending" } }</pre>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <h3><span class="method post">POST</span><span class="m">/api/status</span></h3><p>Cek status pesanan. Nilai status: <span class="m">pending</span>, <span class="m">process</span>, <span class="m">success</span>, <span class="m">failed</span>.</p>
+<pre class="code">// Request
+{ "api_id": "CONTOH123", "api_key": "kunci-contoh", "invoice": "INV20481102" }
+
+// Response
+{ "status": true, "data": { "invoice": "INV20481102", "status": "success",
+  "sn": "RPK0123456789", "message": "Transaksi berhasil" } }</pre>
+  </div>
+  <div class="card">
+    <h3>Callback (webhook)</h3>
+    <p>Saat status berubah, sistem mengirim POST ke URL callback reseller dengan isi seperti respons <span class="m">/api/status</span> plus tanda tangan <span class="m">signature</span> (HMAC) untuk diverifikasi.</p>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+<script>layout('docs.html');</script>
+</body></html>
