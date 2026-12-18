@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMO — Layanan Kelurahan Sukamaju Contoh | Raya Group</title>
+<meta name="description" content="Demo contoh layanan digital kelurahan. Data fiktif, bukan situs resmi pemerintah.">
+<style>
+:root{
+  --maroon:#6b1220; --maroon2:#8a1a2b; --gold:#c9a24b; --cream:#fdf8f0;
+  --ink:#1f2430; --muted:#6b7280; --line:#e7e2d9; --card:#ffffff;
+  --green:#15803d; --amber:#b45309; --blue:#1d4ed8; --radius:16px;
+  --shadow:0 6px 24px rgba(31,36,48,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:var(--maroon2)}
+/* DEMO banner */
+.demo-banner{background:#111827;color:#fde68a;text-align:center;font-weight:700;font-size:.86rem;letter-spacing:.02em;padding:.55rem 1rem}
+.demo-banner span{color:#fff;font-weight:500}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1100px;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;margin-right:auto}
+.brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.05rem;box-shadow:var(--shadow)}
+.brand b{display:block;font-size:.98rem;line-height:1.2}
+.brand small{color:var(--muted);font-size:.78rem}
+.demo-pill{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-weight:800;font-size:.72rem;padding:.22rem .6rem;border-radius:999px;letter-spacing:.06em}
+nav{display:flex;gap:.35rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink);font-size:.88rem;font-weight:600;padding:.45rem .7rem;border-radius:999px}
+nav a:hover{background:#f3ead9}
+nav a.active{background:var(--maroon);color:#fff}
+/* Layout */
+.wrap{max-width:1100px;margin:0 auto;padding:0 1rem}
+section{padding:2.6rem 0 1rem;scroll-margin-top:110px}
+h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:.4rem 0 .6rem}
+h2{font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 .4rem}
+h3{margin:.2rem 0 .4rem;font-size:1.02rem}
+.lead{color:#374151;max-width:680px}
+.eyebrow{color:var(--maroon2);font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.muted{color:var(--muted);font-size:.9rem}
+.grid{display:grid;gap:1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid-3,.grid-4,.grid-2{grid-template-columns:1fr} nav{width:100%} nav a{padding:.4rem .55rem;font-size:.82rem}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow)}
+.card .icon{width:44px;height:44px;border-radius:12px;background:#fdf2e3;display:grid;place-items:center;font-size:1.3rem;margin-bottom:.6rem}
+.card ul{margin:.4rem 0 .8rem;padding-left:1.1rem;color:#374151;font-size:.9rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.18rem .55rem;border-radius:999px;background:#f3ead9;color:#7c5a12}
+.tag.green{background:#dcfce7;color:#166534}.tag.amber{background:#fef3c7;color:#92400e}.tag.blue{background:#dbeafe;color:#1e40af}.tag.grey{background:#e5e7eb;color:#374151}
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--maroon) 0%,var(--maroon2) 60%,#a52a3c 100%);color:#fff;border-radius:24px;padding:2.2rem 1.6rem;margin-top:1.4rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(201,162,75,.25)}
+.hero .eyebrow{color:#fcd34d}
+.hero p{max-width:620px;color:#fde8ec;position:relative;z-index:1}
+.hero h1{position:relative;z-index:1}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem;position:relative;z-index:1}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.4rem;position:relative;z-index:1}
+.hero-stats b{font-size:1.35rem;display:block}
+.hero-stats small{color:#fbcfe8;font-size:.8rem}
+/* Buttons & forms */
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:.92rem;padding:.65rem 1.15rem;border-radius:999px;background:var(--maroon);color:#fff;transition:.15s}
+.btn:hover{background:var(--maroon2);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#3b2a05}
+.btn.ghost{background:#fff;color:var(--maroon);border:1.5px solid var(--maroon)}
+.btn.light{background:#fff;color:var(--maroon)}
+.btn.small{padding:.45rem .85rem;font-size:.85rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:.85rem 0 .3rem}
+input,select,textarea{width:100%;padding:.65rem .8rem;border:1.5px solid #d6cfc2;border-radius:12px;font:inherit;font-size:.95rem;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.hint{font-size:.8rem;color:var(--muted);margin-top:.25rem}
+.alert{border-radius:12px;padding:.85rem 1rem;margin-top:1rem;font-size:.93rem;display:none}
+.alert.ok{display:block;background:#dcfce7;border:1px solid #86efac;color:#14532d}
+.alert.err{display:block;background:#fee2e2;border:1px solid #fca5a5;color:#7f1d1d}
+.alert.info{display:block;background:#dbeafe;border:1px solid #93c5fd;color:#1e3a8a}
+code.tracking{background:#111827;color:#fde68a;padding:.25rem .6rem;border-radius:8px;font-size:1rem;letter-spacing:.04em}
+/* Steps / status */
+.steps{display:flex;gap:0;margin:1rem 0;flex-wrap:wrap}
+.step{flex:1;min-width:110px;text-align:center;position:relative;padding-top:1.6rem;font-size:.85rem;color:var(--muted)}
+.step:before{content:"";position:absolute;top:.45rem;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#d1d5db;border:3px solid #fff;box-shadow:0 0 0 2px #d1d5db;z-index:1}
+.step:after{content:"";position:absolute;top:.92rem;left:-50%;width:100%;height:3px;background:#e5e7eb}
+.step:first-child:after{display:none}
+.step.done{color:var(--green);font-weight:700}
+.step.done:before{background:var(--green);box-shadow:0 0 0 2px var(--green)}
+.step.done:after{background:var(--green)}
+.step.now{color:var(--amber);font-weight:700}
+.step.now:before{background:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.table-scroll{overflow-x:auto}
+/* Filters */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.chip{border:1.5px solid #d6cfc2;background:#fff;border-radius:999px;padding:.45rem .95rem;font-weight:600;font-size:.88rem;cursor:pointer}
+.chip.active{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.umkm-emoji{font-size:2rem;line-height:1;margin-bottom:.5rem}
+/* Stars */
+.stars{display:flex;gap:.25rem;margin:.4rem 0}
+.star{font-size:2rem;background:none;border:0;cursor:pointer;color:#d1d5db;padding:0 .1rem;line-height:1}
+.star.on{color:#f59e0b}
+/* Bars */
+.bar-row{display:grid;grid-template-columns:150px 1fr 44px;gap:.7rem;align-items:center;font-size:.9rem;margin:.5rem 0}
+.bar{height:12px;background:#f3ead9;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--maroon),var(--gold));border-radius:999px}
+@media(max-width:560px){.bar-row{grid-template-columns:110px 1fr 40px}}
+.big-num{font-size:1.9rem;font-weight:800;color:var(--maroon);line-height:1.1}
+footer{background:#111827;color:#d1d5db;margin-top:3rem;padding:2rem 0 2.4rem}
+footer .wrap{display:grid;gap:.6rem}
+footer b{color:#fff}
+.hidden{display:none!important}
+.sample-codes{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+.sample-codes button{cursor:pointer;border:1.5px dashed #b45309;background:#fffbeb;color:#92400e;font-weight:700;border-radius:10px;padding:.45rem .8rem;font-size:.88rem}
+.sample-codes button:hover{background:#fef3c7}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">DEMO — data contoh fiktif, bukan situs resmi pemerintah. <span>Kelurahan &amp; nama di halaman ini hanya contoh untuk presentasi Raya Group.</span></div>
+
+<header>
+  <div class="header-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div>
+        <b>Kelurahan Sukamaju Contoh</b>
+        <small>Layanan digital warga · Demo Raya Group</small>
+      </div>
+      <span class="demo-pill">DEMO</span>
+    </div>
+    <nav id="mainNav" aria-label="Navigasi utama">
+      <a href="#beranda" class="active">Beranda</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#pengajuan">Pengajuan</a>
+      <a href="#cek-status">Cek Status</a>
+      <a href="#umkm">UMKM</a>
+      <a href="#pengumuman">Pengumuman</a>
+      <a href="#survei">Survei</a>
+      <a href="#laporan">Laporan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1) BERANDA + LAYANAN -->
+  <section id="beranda">
+    <div class="hero">
+      <div class="eyebrow">Contoh layanan digital kelurahan</div>
+      <h1>Urus surat &amp; layanan warga, cukup dari HP.</h1>
+      <p>Warga bisa melihat syarat layanan, mengajukan permohonan, lalu memantau statusnya dengan kode tracking — tanpa bolak-balik ke kantor. Ini halaman <b>demo</b> dengan data contoh fiktif.</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="#pengajuan">Ajukan Layanan (Demo)</a>
+        <a class="btn light" href="#cek-status">Cek Status Pengajuan</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>6</b><small>jenis layanan contoh</small></div>
+        <div><b>±2 hari</b><small>rata-rata selesai (contoh)</small></div>
+        <div><b>4,8/5</b><small>kepuasan warga (contoh)</small></div>
+        <div><b>120+</b><small>UMKM terdata (contoh)</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan">
+    <div class="eyebrow">Layanan</div>
+    <h2>Layanan yang bisa diajukan</h2>
+    <p class="lead">Pilih layanan untuk melihat syaratnya, lalu klik <b>Ajukan</b> — formulir di bawah akan terisi otomatis. Semua syarat di bawah adalah contoh.</p>
+    <div class="grid grid-3" id="layananGrid" style="margin-top:1.2rem"></div>
+    <p class="hint" style="margin-top:.9rem">Catatan demo: pengantar KTP/KK di sini hanya menampilkan info syarat. Halaman demo ini tidak meminta nomor NIK, KTP, atau KK.</p>
+  </section>
+
+  <!-- 2) FORM PENGAJUAN -->
+  <section id="pengajuan">
+    <div class="eyebrow">Pengajuan online (demo)</div>
+    <h2>Formulir pengajuan layanan</h2>
+    <p class="lead">Isi formulir contoh ini, lalu klik kirim. Anda akan mendapat <b>kode tracking</b> untuk mengecek status. Data hanya tersimpan di browser ini (localStorage), tidak dikirim ke mana pun.</p>
+    <div class="grid grid-2" style="margin-top:1.2rem;align-items:start">
+      <form class="card" id="formPengajuan" novalidate>
+        <label for="fLayanan">Jenis layanan *</label>
+        <select id="fLayanan" required></select>
+
+        <label for="fNama">Nama pemohon (contoh) *</label>
+        <input id="fNama" type="text" placeholder="mis. Budi Contoh" autocomplete="off" required>
+
+        <label for="fKontak">Kontak contoh (WA/email fiktif)</label>
+        <input id="fKontak" type="text" placeholder="mis. 08xx-xxxx-0000 (contoh)" autocomplete="off">
+        <div class="hint">Jangan isi nomor asli di demo ini — cukup contoh saja.</div>
+
+        <label for="fKeperluan">Keperluan *</label>
+        <textarea id="fKeperluan" rows="3" placeholder="mis. Untuk keperluan administrasi usaha contoh" required></textarea>
+
+        <button class="btn" type="submit" style="margin-top:1.1rem;width:100%">Kirim Pengajuan (Demo)</button>
+        <div class="alert" id="hasilPengajuan" role="status"></div>
+      </form>
+
+      <div class="card">
+        <h3>Pengajuan contoh saya</h3>
+        <p class="muted">Daftar pengajuan yang Anda buat di demo ini (tersimpan lokal di browser).</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Kode</th><th>Layanan</th><th>Status</th></tr></thead>
+            <tbody id="daftarPengajuan">
+              <tr><td colspan="3" class="muted">Belum ada pengajuan. Coba isi formulir di samping.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn ghost small" id="btnHapusRiwayat" type="button" style="margin-top:.9rem">Hapus riwayat demo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) CEK STATUS -->
+  <section id="cek-status">
+    <div class="eyebrow">Tracking</div>
+    <h2>Cek status pengajuan</h2>
+    <p class="lead">Masukkan kode tracking dari formulir di atas, atau coba salah satu kode contoh ini (klik untuk langsung mengecek):</p>
+    <div class="sample-codes">
+      <button type="button" data-kode="DEMO-2026-1001">DEMO-2026-1001 · Diterima</button>
+      <button type="button" data-kode="DEMO-2026-1002">DEMO-2026-1002 · Diproses</button>
+      <button type="button" data-kode="DEMO-2026-1003">DEMO-2026-1003 · Selesai</button>
+    </div>
+    <form class="card" id="formCek" style="margin-top:1.1rem">
+      <label for="fKode">Kode tracking</label>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <input id="fKode" type="text" placeholder="mis. DEMO-2026-1002" style="flex:1;min-width:200px;text-transform:uppercase" autocomplete="off">
+        <button class="btn" type="submit">Cek Status</button>
+      </div>
+      <div id="hasilCek"></div>
+    </form>
+  </section>
+
+  <!-- 4) KATALOG UMKM -->
+  <section id="umkm">
+    <div class="eyebrow">Ekonomi warga</div>
+    <h2>Katalog UMKM Sukamaju Contoh</h2>
+    <p class="lead">Usaha warga contoh fiktif. Tombol WhatsApp di demo ini hanya contoh (tidak mengarah ke nomor asli).</p>
+    <div class="filters" id="filterUmkm" role="group" aria-label="Filter kategori UMKM"></div>
+    <div class="grid grid-3" id="umkmGrid"></div>
+  </section>
+
+  <!-- 5) PENGUMUMAN & JADWAL -->
+  <section id="pengumuman">
+    <div class="eyebrow">Info warga</div>
+    <h2>Pengumuman &amp; jadwal layanan</h2>
+    <div class="grid grid-3" style="margin-top:1.2rem" id="pengumumanGrid"></div>
+    <div class="card" style="margin-top:1rem">
+      <h3>Jadwal layanan mingguan (contoh)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Hari</th><th>Jam layanan</th><th>Keterangan contoh</th></tr></thead>
+          <tbody>
+            <tr><td>Senin – Kamis</td><td>08.00 – 15.00</td><td>Pelayanan umum &amp; surat-menyurat</td></tr>
+            <tr><td>Jumat</td><td>08.00 – 11.30</td><td>Pelayanan umum (istirahat lebih awal)</td></tr>
+            <tr><td>Sabtu</td><td>09.00 – 12.00</td><td>Layanan keliling contoh di balai warga</td></tr>
+            <tr><td>Minggu / hari libur</td><td>Tutup</td><td>Pengajuan online tetap bisa masuk (demo)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) SURVEI KEPUASAN -->
+  <section id="survei">
+    <div class="eyebrow">Suara warga</div>
+    <h2>Survei kepuasan layanan</h2>
+    <p class="lead">Beri bintang dan komentar contoh. Hasilnya langsung diringkas di halaman ini.</p>
+    <div class="grid grid-2" style="margin-top:1.2rem;align-items:start">
+      <form class="card" id="formSurvei" novalidate>
+        <label>Seberapa puas Anda? *</label>
+        <div class="stars" id="stars" role="radiogroup" aria-label="Beri bintang 1 sampai 5">
+          <button type="button" class="star" data-nilai="1" aria-label="1 bintang">★</button>
+          <button type="button" class="star" data-nilai="2" aria-label="2 bintang">★</button>
+          <button type="button" class="star" data-nilai="3" aria-label="3 bintang">★</button>
+          <button type="button" class="star" data-nilai="4" aria-label="4 bintang">★</button>
+          <button type="button" class="star" data-nilai="5" aria-label="5 bintang">★</button>
+        </div>
+        <div class="hint" id="labelBintang">Klik bintang untuk memilih.</div>
+
+        <label for="fAspek">Aspek yang dinilai</label>
+        <select id="fAspek">
+          <option>Kecepatan layanan</option>
+          <option>Keramahan petugas</option>
+          <option>Kejelasan syarat</option>
+          <option>Kemudahan online</option>
+        </select>
+
+        <label for="fKomentar">Komentar (contoh)</label>
+        <textarea id="fKomentar" rows="3" placeholder="mis. Pelayanannya cepat dan jelas (contoh)"></textarea>
+
+        <button class="btn" type="submit" style="margin-top:1.1rem;width:100%">Kirim Survei (Demo)</button>
+        <div class="alert" id="hasilSurvei" role="status"></div>
+      </form>
+
+      <div class="card">
+        <h3>Ringkasan kepuasan (data contoh)</h3>
+        <div style="display:flex;align-items:baseline;gap:.6rem;margin:.6rem 0">
+          <span class="big-num" id="rataKepuasan">4,8</span>
+          <span class="muted">dari 5 · <span id="jumlahResponden">214</span> responden contoh</span>
+        </div>
+        <div id="barKepuasan"></div>
+        <p class="hint">Angka awal adalah data contoh fiktif; survei yang Anda kirim di demo ini ikut dihitung.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7) LAPORAN BULANAN -->
+  <section id="laporan">
+    <div class="eyebrow">Transparansi (contoh)</div>
+    <h2>Ringkasan laporan bulanan</h2>
+    <p class="lead">Contoh tampilan laporan untuk pimpinan wilayah. <b>Semua angka fiktif</b> — hanya untuk menunjukkan formatnya.</p>
+    <div class="grid grid-4" style="margin-top:1.2rem">
+      <div class="card"><div class="muted">Pengajuan masuk</div><div class="big-num">187</div><span class="tag green">▲ 12% dari bulan lalu (contoh)</span></div>
+      <div class="card"><div class="muted">Selesai tepat waktu</div><div class="big-num">176</div><span class="tag blue">94% dari pengajuan (contoh)</span></div>
+      <div class="card"><div class="muted">Kepuasan warga</div><div class="big-num">4,8/5</div><span class="tag amber">214 responden (contoh)</span></div>
+      <div class="card"><div class="muted">UMKM aktif terdata</div><div class="big-num">126</div><span class="tag grey">+9 usaha baru (contoh)</span></div>
+    </div>
+    <div class="grid grid-2" style="margin-top:1rem;align-items:start">
+      <div class="card">
+        <h3>Pengajuan per layanan (contoh)</h3>
+        <div id="barLaporan"></div>
+      </div>
+      <div class="card">
+        <h3>Tabel ringkas (contoh)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Layanan</th><th>Masuk</th><th>Selesai</th></tr></thead>
+            <tbody id="tabelLaporan"></tbody>
+          </table>
+        </div>
+        <p class="hint">Data contoh fiktif bulan berjalan — bukan data resmi.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Kelurahan Sukamaju Contoh</b> · Demo layanan digital oleh Raya Group</div>
+    <div>DEMO — data contoh fiktif, bukan situs resmi pemerintah. Nama wilayah, warga, usaha, dan angka di halaman ini dibuat sebagai contoh presentasi.</div>
+    <div class="muted" style="color:#9ca3af">Tidak ada data yang dikirim ke server. Pengajuan &amp; survei demo hanya tersimpan di browser Anda.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
+
+  /* ---------- Data contoh fiktif ---------- */
+  var LAYANAN = [
+    {id:"domisili", icon:"🏠", nama:"Surat Keterangan Domisili", waktu:"±1 hari kerja", syarat:["Surat pengantar RT/RW (contoh)","Fotokopi dokumen kependudukan (ditunjukkan saat ambil)","Mengisi formulir pengajuan"]},
+    {id:"usaha", icon:"🏪", nama:"Surat Keterangan Usaha", waktu:"±2 hari kerja", syarat:["Surat pengantar RT/RW (contoh)","Foto lokasi usaha","Keterangan jenis & alamat usaha"]},
+    {id:"ktpkk", icon:"🪪", nama:"Pengantar KTP / KK (info syarat)", waktu:"Info saja", syarat:["Membawa dokumen asli saat datang ke kantor","Surat pengantar RT/RW (contoh)","Untuk perekaman/perubahan data diteruskan ke kecamatan/disdukcapil"]},
+    {id:"legalisir", icon:"✍️", nama:"Legalisir Dokumen", waktu:"Hari yang sama", syarat:["Dokumen asli yang akan dilegalisir","Fotokopi dokumen secukupnya","Dokumen diterbitkan instansi terkait"]},
+    {id:"keramaian", icon:"🎪", nama:"Izin Keramaian", waktu:"±3 hari kerja", syarat:["Surat permohonan kegiatan","Persetujuan RT/RW & warga sekitar (contoh)","Rundown & denah lokasi kegiatan"]},
+    {id:"umkm", icon:"🛍️", nama:"Rekomendasi UMKM", waktu:"±2 hari kerja", syarat:["Keterangan usaha aktif di wilayah","Foto produk/tempat usaha","Bersedia masuk katalog UMKM warga"]}
+  ];
+
+  var UMKM = [
+    {emoji:"🍜", nama:"Warung Mie Contoh Bu Sari", kategori:"Kuliner", desc:"Mie ayam & bakso contoh, buka tiap hari 10.00–21.00 (contoh)."},
+    {emoji:"☕", nama:"Kopi Senja Contoh", kategori:"Kuliner", desc:"Kedai kopi rumahan contoh dengan biji lokal fiktif."},
+    {emoji:"🧵", nama:"Jahit Rapi Contoh", kategori:"Jasa", desc:"Permak & jahit pakaian contoh, selesai 2–3 hari (contoh)."},
+    {emoji:"🔧", nama:"Bengkel Motor Contoh Jaya", kategori:"Jasa", desc:"Servis ringan & ganti oli contoh untuk warga sekitar."},
+    {emoji:"👕", nama:"Kaos Sablon Contoh", kategori:"Fashion", desc:"Sablon kaos komunitas & acara contoh, min. 12 pcs."},
+    {emoji:"🌿", nama:"Tanaman Hias Contoh Asri", kategori:"Lainnya", desc:"Tanaman hias & pot contoh untuk pekarangan rumah."}
+  ];
+
+  var PENGUMUMAN = [
+    {tag:"Layanan", judul:"Layanan keliling Sabtu pagi (contoh)", isi:"Sabtu 09.00–12.00 di balai warga contoh: legalisir & konsultasi syarat layanan.", tanggal:"Contoh · tiap Sabtu"},
+    {tag:"Kesehatan", judul:"Posyandu & cek kesehatan gratis (contoh)", isi:"Rabu minggu kedua, 08.00–11.00 di posyandu contoh. Bawa buku KIA/buku kontrol.", tanggal:"Contoh · bulanan"},
+    {tag:"UMKM", judul:"Pendaftaran katalog UMKM warga (contoh)", isi:"Usaha warga bisa mendaftar lewat layanan Rekomendasi UMKM agar tampil di katalog.", tanggal:"Contoh · dibuka terus"}
+  ];
+
+  var LAPORAN = [
+    {layanan:"Domisili", masuk:58, selesai:56},
+    {layanan:"Keterangan Usaha", masuk:41, selesai:39},
+    {layanan:"Legalisir", masuk:37, selesai:37},
+    {layanan:"Pengantar KTP/KK", masuk:26, selesai:22},
+    {layanan:"Izin Keramaian", masuk:14, selesai:12},
+    {layanan:"Rekomendasi UMKM", masuk:11, selesai:10}
+  ];
+
+  /* Kode contoh bawaan untuk cek status */
+  var KODE_CONTOH = {
+    "DEMO-2026-1001":{layanan:"Surat Keterangan Domisili", nama:"Budi Contoh", status:0, catatan:"Pengajuan contoh diterima, menunggu verifikasi berkas."},
+    "DEMO-2026-1002":{layanan:"Surat Keterangan Usaha", nama:"Sari Contoh", status:1, catatan:"Sedang diproses petugas contoh, estimasi selesai besok."},
+    "DEMO-2026-1003":{layanan:"Legalisir Dokumen", nama:"Andi Contoh", status:2, catatan:"Selesai. Dokumen contoh siap diambil di loket."}
+  };
+  var STATUS = ["Diterima","Diproses","Selesai"];
+  var STATUS_TAG = ["blue","amber","green"];
+
+  /* ---------- 1) Kartu layanan ---------- */
+  $("layananGrid").innerHTML = LAYANAN.map(function(l){
+    return '<article class="card"><div class="icon" aria-hidden="true">'+l.icon+'</div>'
+      + '<h3>'+esc(l.nama)+'</h3><span class="tag">'+esc(l.waktu)+' (contoh)</span>'
+      + '<p class="muted" style="margin:.6rem 0 .2rem"><b>Syarat contoh:</b></p><ul>'
+      + l.syarat.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")
+      + '</ul><button class="btn small" type="button" data-ajukan="'+l.id+'">Ajukan layanan ini</button></article>';
+  }).join("");
+
+  var selLayanan = $("fLayanan");
+  selLayanan.innerHTML = LAYANAN.map(function(l){
+    return '<option value="'+l.id+'">'+esc(l.nama)+'</option>';
+  }).join("");
+
+  document.querySelectorAll("[data-ajukan]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      selLayanan.value = btn.getAttribute("data-ajukan");
+      document.getElementById("pengajuan").scrollIntoView({behavior:"smooth"});
+      $("fNama").focus({preventScroll:true});
+    });
+  });
+
+  /* ---------- 2) Pengajuan + localStorage ---------- */
+  var KEY = "demo-kelurahan-pengajuan";
+  function bacaRiwayat(){
+    try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; }
+  }
+  function simpanRiwayat(list){
+    try{ localStorage.setItem(KEY, JSON.stringify(list)); }catch(e){}
+  }
+  function namaLayanan(id){
+    var f = LAYANAN.filter(function(l){return l.id===id;})[0];
+    return f ? f.nama : id;
+  }
+  function renderRiwayat(){
+    var list = bacaRiwayat();
+    $("daftarPengajuan").innerHTML = list.length
+      ? list.map(function(p){
+          return '<tr><td><button type="button" class="chip" data-cek="'+esc(p.kode)+'" title="Klik untuk cek status">'+esc(p.kode)+'</button></td>'
+            + '<td>'+esc(p.layanan)+'</td>'
+            + '<td><span class="tag '+STATUS_TAG[p.status]+'">'+STATUS[p.status]+'</span></td></tr>';
+        }).join("")
+      : '<tr><td colspan="3" class="muted">Belum ada pengajuan. Coba isi formulir di samping.</td></tr>';
+    document.querySelectorAll("[data-cek]").forEach(function(b){
+      b.addEventListener("click", function(){ cekStatus(b.getAttribute("data-cek")); });
+    });
+  }
+  renderRiwayat();
+
+  $("formPengajuan").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nama = $("fNama").value.trim(), keperluan = $("fKeperluan").value.trim();
+    var box = $("hasilPengajuan");
+    if(!nama || !keperluan){
+      box.className = "alert err";
+      box.textContent = "Mohon isi nama pemohon contoh dan keperluan terlebih dahulu.";
+      return;
+    }
+    var kode = "DEMO-2026-" + Math.floor(1000 + Math.random()*9000);
+    var list = bacaRiwayat();
+    list.unshift({kode:kode, layanan:namaLayanan(selLayanan.value), nama:nama, status:0,
+      catatan:"Pengajuan demo baru diterima. Coba cek statusnya dengan kode ini."});
+    simpanRiwayat(list); renderRiwayat();
+    box.className = "alert ok";
+    box.innerHTML = "✅ Pengajuan contoh terkirim, <b>"+esc(nama)+"</b>!<br>Kode tracking Anda: "
+      + '<code class="tracking">'+kode+'</code><br>'
+      + '<span class="hint">Simpan kode ini, lalu coba di bagian <a href="#cek-status">Cek Status</a>. Status awal: <b>Diterima</b>.</span>';
+    $("fKeperluan").value = "";
+  });
+
+  $("btnHapusRiwayat").addEventListener("click", function(){
+    simpanRiwayat([]); renderRiwayat();
+    var box = $("hasilPengajuan"); box.className = "alert info";
+    box.textContent = "Riwayat pengajuan demo di browser ini sudah dihapus.";
+  });
+
+  /* ---------- 3) Cek status ---------- */
+  function cariKode(kode){
+    kode = String(kode||"").trim().toUpperCase();
+    if(KODE_CONTOH[kode]) return KODE_CONTOH[kode];
+    var found = bacaRiwayat().filter(function(p){return p.kode===kode;})[0];
+    return found || null;
+  }
+  function cekStatus(kode){
+    $("fKode").value = String(kode||"").trim().toUpperCase();
+    var data = cariKode(kode), box = $("hasilCek");
+    document.getElementById("cek-status").scrollIntoView({behavior:"smooth"});
+    if(!data){
+      box.innerHTML = '<div class="alert err">Kode <b>'+esc($("fKode").value||"—")+'</b> tidak ditemukan di demo ini. '
+        + 'Coba kode contoh DEMO-2026-1001 / 1002 / 1003, atau buat pengajuan baru di formulir di atas.</div>';
+      return;
+    }
+    var steps = STATUS.map(function(s,i){
+      var cls = i < data.status ? "done" : (i === data.status ? (i===2 ? "done" : "now") : "");
+      return '<div class="step '+cls+'">'+s+'</div>';
+    }).join("");
+    box.innerHTML = '<div class="alert ok" style="background:#fff;border-color:var(--line);color:var(--ink)">'
+      + '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">'
+      + '<code class="tracking">'+esc($("fKode").value)+'</code>'
+      + '<span class="tag '+STATUS_TAG[data.status]+'">Status: '+STATUS[data.status]+'</span></div>'
+      + '<p style="margin:.7rem 0 0"><b>'+esc(data.layanan)+'</b> · pemohon contoh: '+esc(data.nama)+'</p>'
+      + '<div class="steps">'+steps+'</div>'
+      + '<p class="muted" style="margin:0">'+esc(data.catatan)+'</p></div>';
+  }
+  $("formCek").addEventListener("submit", function(ev){
+    ev.preventDefault(); cekStatus($("fKode").value);
+  });
+  document.querySelectorAll("[data-kode]").forEach(function(b){
+    b.addEventListener("click", function(){ cekStatus(b.getAttribute("data-kode")); });
+  });
+
+  /* ---------- 4) Katalog UMKM + filter ---------- */
+  var kategori = ["Semua"].concat(UMKM.map(function(u){return u.kategori;})
+    .filter(function(v,i,a){return a.indexOf(v)===i;}));
+  $("filterUmkm").innerHTML = kategori.map(function(k,i){
+    return '<button type="button" class="chip'+(i===0?' active':'')+'" data-filter="'+esc(k)+'">'+esc(k)+'</button>';
+  }).join("");
+  function renderUmkm(filter){
+    var list = UMKM.filter(function(u){return filter==="Semua" || u.kategori===filter;});
+    $("umkmGrid").innerHTML = list.map(function(u){
+      return '<article class="card"><div class="umkm-emoji" aria-hidden="true">'+u.emoji+'</div>'
+        + '<span class="tag">'+esc(u.kategori)+'</span><h3 style="margin-top:.5rem">'+esc(u.nama)+'</h3>'
+        + '<p class="muted">'+esc(u.desc)+'</p>'
+        + '<a class="btn small ghost" href="#" data-wa="'+esc(u.nama)+'">💬 WhatsApp (contoh)</a></article>';
+    }).join("") || '<p class="muted">Tidak ada usaha contoh di kategori ini.</p>';
+    document.querySelectorAll("[data-wa]").forEach(function(a){
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        alert("Demo: tombol WhatsApp contoh untuk \""+a.getAttribute("data-wa")+"\".\nDi versi asli, tombol ini membuka chat WA usaha tersebut.");
+      });
+    });
+  }
+  renderUmkm("Semua");
+  document.querySelectorAll("[data-filter]").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      document.querySelectorAll("[data-filter]").forEach(function(c){c.classList.remove("active");});
+      chip.classList.add("active");
+      renderUmkm(chip.getAttribute("data-filter"));
+    });
+  });
+
+  /* ---------- 5) Pengumuman ---------- */
+  $("pengumumanGrid").innerHTML = PENGUMUMAN.map(function(p){
+    return '<article class="card"><span class="tag blue">'+esc(p.tag)+'</span>'
+      + '<h3 style="margin-top:.55rem">'+esc(p.judul)+'</h3><p class="muted">'+esc(p.isi)+'</p>'
+      + '<div class="hint">🗓 '+esc(p.tanggal)+'</div></article>';
+  }).join("");
+
+  /* ---------- 6) Survei kepuasan ---------- */
+  var bintang = 0;
+  var LABEL = ["","Sangat tidak puas","Tidak puas","Cukup","Puas","Sangat puas"];
+  /* Data contoh awal: distribusi bintang 5..1 */
+  var distribusi = {5:178, 4:27, 3:6, 2:2, 1:1};
+  function renderKepuasan(){
+    var total = 0, jumlah = 0;
+    [5,4,3,2,1].forEach(function(b){ total += b*distribusi[b]; jumlah += distribusi[b]; });
+    $("rataKepuasan").textContent = (total/jumlah).toFixed(1).replace(".",",");
+    $("jumlahResponden").textContent = jumlah;
+    $("barKepuasan").innerHTML = [5,4,3,2,1].map(function(b){
+      var pct = Math.round(distribusi[b]/jumlah*100);
+      return '<div class="bar-row"><span>'+b+' ★</span><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+pct+'%</span></div>';
+    }).join("");
+  }
+  renderKepuasan();
+
+  document.querySelectorAll(".star").forEach(function(star){
+    star.addEventListener("click", function(){
+      bintang = parseInt(star.getAttribute("data-nilai"),10);
+      document.querySelectorAll(".star").forEach(function(s){
+        s.classList.toggle("on", parseInt(s.getAttribute("data-nilai"),10) <= bintang);
+      });
+      $("labelBintang").textContent = bintang + " bintang — " + LABEL[bintang];
+    });
+  });
+
+  $("formSurvei").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var box = $("hasilSurvei");
+    if(!bintang){
+      box.className = "alert err";
+      box.textContent = "Pilih bintang dulu ya, baru kirim surveinya.";
+      return;
+    }
+    distribusi[bintang]++;
+    renderKepuasan();
+    var komentar = $("fKomentar").value.trim();
+    box.className = "alert ok";
+    box.innerHTML = "🙏 Terima kasih! Survei contoh Anda ("+bintang+" ★ · "+esc($("fAspek").value)+") sudah tercatat"
+      + (komentar ? " dengan komentar: “"+esc(komentar)+"”" : "") + ". Ringkasan di samping sudah diperbarui.";
+    $("fKomentar").value = "";
+  });
+
+  /* ---------- 7) Laporan bulanan ---------- */
+  var maks = Math.max.apply(null, LAPORAN.map(function(r){return r.masuk;}));
+  $("barLaporan").innerHTML = LAPORAN.map(function(r){
+    return '<div class="bar-row"><span>'+esc(r.layanan)+'</span><div class="bar"><i style="width:'
+      + Math.round(r.masuk/maks*100)+'%"></i></div><span>'+r.masuk+'</span></div>';
+  }).join("");
+  $("tabelLaporan").innerHTML = LAPORAN.map(function(r){
+    return '<tr><td>'+esc(r.layanan)+'</td><td>'+r.masuk+'</td><td>'+r.selesai+'</td></tr>';
+  }).join("");
+
+  /* ---------- Nav aktif saat scroll ---------- */
+  var links = document.querySelectorAll("#mainNav a");
+  var sections = Array.prototype.map.call(links, function(a){
+    return document.querySelector(a.getAttribute("href"));
+  });
+  function onScroll(){
+    var pos = window.scrollY + 140, aktif = 0;
+    sections.forEach(function(sec,i){ if(sec && sec.offsetTop <= pos) aktif = i; });
+    links.forEach(function(a,i){ a.classList.toggle("active", i===aktif); });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
